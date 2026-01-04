@@ -397,7 +397,9 @@ async def create_rating(data: RatingCreate, current_user: dict = Depends(get_cur
         "review": data.review,
         "created_at": datetime.now(timezone.utc).isoformat()
     }
-    await db.ratings.insert_one(rating_doc)
+    # Insert with _id handling
+    doc_to_insert = rating_doc.copy()
+    await db.ratings.insert_one(doc_to_insert)
     
     # Update caregiver's average rating
     pipeline = [
