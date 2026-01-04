@@ -443,7 +443,9 @@ async def create_payment_order(data: PaymentOrderCreate, current_user: dict = De
         "status": "created",
         "created_at": datetime.now(timezone.utc).isoformat()
     }
-    await db.payments.insert_one(order_doc)
+    # Insert with _id handling
+    doc_to_insert = order_doc.copy()
+    await db.payments.insert_one(doc_to_insert)
     
     return {
         "order_id": razorpay_order["id"],
