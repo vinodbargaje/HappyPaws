@@ -193,6 +193,8 @@ async def register_pet_owner(data: PetOwnerRegister):
     
     token = create_access_token({"user_id": user_id, "role": UserRole.PET_OWNER})
     user_doc.pop("password")
+    # Remove MongoDB _id field if present
+    user_doc.pop("_id", None)
     return {"access_token": token, "user": user_doc}
 
 @api_router.post("/auth/register/pet-caregiver", response_model=TokenResponse)
