@@ -9,6 +9,7 @@ import PetOwnerDashboard from '@/pages/PetOwnerDashboard';
 import CaregiverDashboard from '@/pages/CaregiverDashboard';
 import SearchCaregivers from '@/pages/SearchCaregivers';
 import CaregiverProfile from '@/pages/CaregiverProfile';
+import AdminDashboard from '@/pages/AdminDashboard';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 
 const ProtectedRoute = ({ children, role }) => {
