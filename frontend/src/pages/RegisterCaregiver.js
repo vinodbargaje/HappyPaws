@@ -277,7 +277,7 @@ export default function RegisterCaregiver() {
                     data-testid={`day-${day.toLowerCase()}`}
                   >
                     <div className="flex items-center gap-2">
-                      <Checkbox checked={formData.availability_days.includes(day)} />
+                      <Checkbox checked={formData.availability_days.includes(day)} readOnly />
                       <span className="font-quicksand text-sm">{day}</span>
                     </div>
                   </div>
