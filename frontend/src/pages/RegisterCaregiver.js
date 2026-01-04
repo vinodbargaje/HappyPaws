@@ -300,7 +300,7 @@ export default function RegisterCaregiver() {
                     data-testid={`timeslot-${slot.toLowerCase()}`}
                   >
                     <div className="flex items-center gap-2">
-                      <Checkbox checked={formData.availability_time_slots.includes(slot)} />
+                      <Checkbox checked={formData.availability_time_slots.includes(slot)} readOnly />
                       <span className="font-quicksand text-sm">{slot}</span>
                     </div>
                   </div>
