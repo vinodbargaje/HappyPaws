@@ -241,8 +241,9 @@ async def login(data: UserLogin):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
     token = create_access_token({"user_id": user["id"], "role": user["role"]})
-    user.pop("password")
-    return {"access_token": token, "user": user}
+    # Return clean user data without password
+    return_user = {k: v for k, v in user.items() if k != "password"}
+    return {"access_token": token, "user": return_user}
 
 @api_router.get("/auth/me")
 async def get_me(current_user: dict = Depends(get_current_user)):
