@@ -273,8 +273,18 @@ export default function CaregiverProfile() {
                     }`}
                     data-testid={`modal-service-${service}`}
                   >
-                    <div className="flex items-center gap-2 pointer-events-none">
-                      <Checkbox checked={selectedServices.includes(service)} />
+                    <div className="flex items-center gap-2">
+                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
+                        selectedServices.includes(service) 
+                          ? 'bg-secondary border-secondary' 
+                          : 'border-gray-300'
+                      }`}>
+                        {selectedServices.includes(service) && (
+                          <svg className="w-3 h-3 text-white" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M5 13l4 4L19 7"></path>
+                          </svg>
+                        )}
+                      </div>
                       <span className="font-quicksand text-sm">{service}</span>
                     </div>
                   </div>
