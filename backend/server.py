@@ -492,6 +492,34 @@ async def get_payment_status(current_user: dict = Depends(get_current_user)):
     return payments
 
 # Admin Routes
+@api_router.post("/admin/seed")
+async def seed_admin():
+    """Create admin user if not exists"""
+    admin_email = os.environ.get('ADMIN_EMAIL', 'admin@petconnect.com')
+    admin_password = os.environ.get('ADMIN_PASSWORD', 'admin123')
+    
+    existing = await db.users.find_one({"email": admin_email}, {"_id": 0})
+    if existing:
+        return {"message": "Admin already exists"}
+    
+    admin_id = str(uuid.uuid4())
+    admin_doc = {
+        "id": admin_id,
+        "email": admin_email,
+        "password": hash_password(admin_password),
+        "full_name": "Admin",
+        "phone": "0000000000",
+        "role": UserRole.ADMIN,
+        "location": "Headquarters",
+        "plan": PlanType.PAID,
+        "engagement_count": 0,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    doc_to_insert = admin_doc.copy()
+    await db.users.insert_one(doc_to_insert)
+    
+    return {"message": "Admin user created successfully", "email": admin_email}
+
 @api_router.get("/admin/users")
 async def get_all_users(current_user: dict = Depends(get_current_user)):
     if current_user["role"] != UserRole.ADMIN:
