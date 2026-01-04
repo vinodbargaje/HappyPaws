@@ -273,8 +273,8 @@ export default function CaregiverProfile() {
                     }`}
                     data-testid={`modal-service-${service}`}
                   >
-                    <div className="flex items-center gap-2">
-                      <Checkbox checked={selectedServices.includes(service)} readOnly />
+                    <div className="flex items-center gap-2 pointer-events-none">
+                      <Checkbox checked={selectedServices.includes(service)} />
                       <span className="font-quicksand text-sm">{service}</span>
                     </div>
                   </div>
