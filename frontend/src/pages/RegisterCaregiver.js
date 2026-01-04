@@ -253,8 +253,18 @@ export default function RegisterCaregiver() {
                     }`}
                     data-testid={`caregiver-service-${service.toLowerCase().replace(/[\s/()]/g, '-')}`}
                   >
-                    <div className="flex items-center gap-2 pointer-events-none">
-                      <Checkbox checked={formData.services_offered.includes(service)} />
+                    <div className="flex items-center gap-2">
+                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
+                        formData.services_offered.includes(service) 
+                          ? 'bg-secondary border-secondary' 
+                          : 'border-gray-300'
+                      }`}>
+                        {formData.services_offered.includes(service) && (
+                          <svg className="w-3 h-3 text-white" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M5 13l4 4L19 7"></path>
+                          </svg>
+                        )}
+                      </div>
                       <span className="font-quicksand text-sm">{service}</span>
                     </div>
                   </div>
