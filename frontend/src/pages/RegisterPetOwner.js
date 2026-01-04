@@ -232,8 +232,8 @@ export default function RegisterPetOwner() {
                     }`}
                     data-testid={`pet-type-${type.toLowerCase()}`}
                   >
-                    <div className="flex items-center gap-2">
-                      <Checkbox checked={formData.pet_types.includes(type)} readOnly />
+                    <div className="flex items-center gap-2 pointer-events-none">
+                      <Checkbox checked={formData.pet_types.includes(type)} />
                       <span className="font-quicksand text-sm">{type}</span>
                     </div>
                   </div>
