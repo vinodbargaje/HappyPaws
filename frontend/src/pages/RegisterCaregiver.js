@@ -253,8 +253,8 @@ export default function RegisterCaregiver() {
                     }`}
                     data-testid={`caregiver-service-${service.toLowerCase().replace(/[\s/()]/g, '-')}`}
                   >
-                    <div className="flex items-center gap-2">
-                      <Checkbox checked={formData.services_offered.includes(service)} readOnly />
+                    <div className="flex items-center gap-2 pointer-events-none">
+                      <Checkbox checked={formData.services_offered.includes(service)} />
                       <span className="font-quicksand text-sm">{service}</span>
                     </div>
                   </div>
