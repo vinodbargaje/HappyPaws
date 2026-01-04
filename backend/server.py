@@ -557,20 +557,23 @@ async def get_all_payments(current_user: dict = Depends(get_current_user)):
     payments = await db.payments.find({}, {"_id": 0}).to_list(1000)
     return payments
 
+class SuspendUserRequest(BaseModel):
+    suspended: bool
+
 @api_router.put("/admin/users/{user_id}/suspend")
-async def suspend_user(user_id: str, suspended: bool, current_user: dict = Depends(get_current_user)):
+async def suspend_user(user_id: str, data: SuspendUserRequest, current_user: dict = Depends(get_current_user)):
     if current_user["role"] != UserRole.ADMIN:
         raise HTTPException(status_code=403, detail="Admin access required")
     
     result = await db.users.update_one(
         {"id": user_id},
-        {"$set": {"suspended": suspended}}
+        {"$set": {"suspended": data.suspended}}
     )
     
     if result.modified_count == 0:
         raise HTTPException(status_code=404, detail="User not found")
     
-    return {"message": f"User {'suspended' if suspended else 'activated'} successfully"}
+    return {"message": f"User {'suspended' if data.suspended else 'activated'} successfully"}
 
 # Include router
 app.include_router(api_router)
