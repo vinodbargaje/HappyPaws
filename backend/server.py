@@ -301,7 +301,9 @@ async def create_engagement(data: EngagementCreate, current_user: dict = Depends
         "status": EngagementStatus.PENDING,
         "created_at": datetime.now(timezone.utc).isoformat()
     }
-    await db.engagements.insert_one(engagement_doc)
+    # Insert with _id handling
+    doc_to_insert = engagement_doc.copy()
+    await db.engagements.insert_one(doc_to_insert)
     
     # Increment engagement count
     await db.users.update_one(
