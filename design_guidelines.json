@@ -1,0 +1,169 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "PetConnect",
+      "tone": "Playful, Warm, Trustworthy, Energetic",
+      "theme_mode": "light",
+      "primary_archetype": "Pastel & Soft (Approachability, Ease)",
+      "secondary_archetype": "Organic & Earthy (Trust)"
+    },
+    "typography": {
+      "font_import_url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:wght@200..1000&family=Quicksand:wght@300..700&display=swap",
+      "headings": {
+        "family": "Fredoka, sans-serif",
+        "weights": ["600", "700"],
+        "usage": "Main headings, Hero text, Section titles"
+      },
+      "subheadings": {
+        "family": "Nunito, sans-serif",
+        "weights": ["600"],
+        "usage": "Card titles, Feature names"
+      },
+      "body": {
+        "family": "Quicksand, sans-serif",
+        "weights": ["400", "500", "600"],
+        "usage": "Paragraphs, UI labels, Inputs"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Sunset Orange",
+          "hex": "#FF7E5F",
+          "tailwind": "orange-500",
+          "usage": "Primary Buttons, CTAs, Highlights"
+        },
+        "secondary": {
+          "name": "Soft Teal",
+          "hex": "#43C6AC",
+          "tailwind": "teal-400",
+          "usage": "Secondary Buttons, Success States, Trust Badges"
+        },
+        "accent": {
+          "name": "Sunny Yellow",
+          "hex": "#F7B733",
+          "tailwind": "yellow-400",
+          "usage": "Icons, Notifications, playful accents"
+        },
+        "background": {
+          "main": "#FFFDF9",
+          "card": "#FFFFFF",
+          "alt": "#F0F4F8"
+        },
+        "text": {
+          "primary": "#2D3748",
+          "secondary": "#718096",
+          "muted": "#A0AEC0"
+        }
+      },
+      "css_variables": {
+        "root": {
+          "--background": "40 33% 99%",
+          "--foreground": "217 33% 17%",
+          "--card": "0 0% 100%",
+          "--card-foreground": "217 33% 17%",
+          "--popover": "0 0% 100%",
+          "--popover-foreground": "217 33% 17%",
+          "--primary": "12 100% 69%",
+          "--primary-foreground": "0 0% 100%",
+          "--secondary": "168 56% 52%",
+          "--secondary-foreground": "0 0% 100%",
+          "--muted": "210 40% 96.1%",
+          "--muted-foreground": "215.4 16.3% 46.9%",
+          "--accent": "40 90% 58%",
+          "--accent-foreground": "217 33% 17%",
+          "--destructive": "0 84.2% 60.2%",
+          "--destructive-foreground": "210 40% 98%",
+          "--border": "214.3 31.8% 91.4%",
+          "--input": "214.3 31.8% 91.4%",
+          "--ring": "12 100% 69%",
+          "--radius": "1rem"
+        }
+      }
+    },
+    "layout": {
+      "spacing": {
+        "base_scale": "Generous (2x standard)",
+        "container_padding": "p-6 md:p-12",
+        "section_gap": "gap-12 md:gap-24"
+      },
+      "border_radius": {
+        "buttons": "rounded-full",
+        "cards": "rounded-2xl",
+        "inputs": "rounded-xl"
+      },
+      "grids": {
+        "marketing": "Tetris Grid (Asymmetrical)",
+        "dashboard": "Control Room Grid (Dense but soft)"
+      }
+    },
+    "components": {
+      "buttons": {
+        "style": "Pill-shaped, slight shadow, transform on hover",
+        "classes": "rounded-full shadow-md hover:-translate-y-0.5 transition-all duration-200 font-bold"
+      },
+      "cards": {
+        "style": "Soft shadow, high radius, white bg",
+        "classes": "rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-orange-100/50 bg-white hover:shadow-lg transition-shadow"
+      },
+      "inputs": {
+        "style": "Chunky, friendly borders",
+        "classes": "rounded-xl border-2 border-gray-100 focus:border-orange-300 focus:ring-4 focus:ring-orange-100 transition-all h-12"
+      }
+    },
+    "visual_enhancers": {
+      "textures": "Subtle noise overlay on backgrounds to reduce digital flatness",
+      "decorations": "Floating paw prints, abstract organic blobs in background",
+      "motion": "Micro-interactions on all clicks. 'Bouncy' entrance animations."
+    },
+    "assets": {
+      "images": [
+        {
+          "category": "hero_main",
+          "url": "https://images.unsplash.com/photo-1759914915081-b206224de813?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxoYXBweSUyMGRvZyUyMG93bmVyJTIwcGFya3xlbnwwfHx8fDE3Njc1MjIyNzJ8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Happy Corgi on grass, perfect for Hero section",
+          "alt": "Happy Corgi smiling in a park"
+        },
+        {
+          "category": "caregiver_profile",
+          "url": "https://images.unsplash.com/photo-1593895647995-efb19cf3c868?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxwZXQlMjBjYXJlZ2l2ZXIlMjBzbWlsaW5nJTIwZG9nfGVufDB8fHx8MTc2NzUyMjI3M3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Person holding brown dog, warm and trustworthy",
+          "alt": "Caregiver hugging a dog"
+        },
+        {
+          "category": "playful_pets",
+          "url": "https://images.unsplash.com/photo-1656910210278-37697901ccdb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxjdXRlJTIwcHVwcHklMjBraXR0ZW4lMjBwbGF5aW5nfGVufDB8fHx8MTc2NzUyMjI3NXww&ixlib=rb-4.1.0&q=85",
+          "description": "Two animals playing in grass",
+          "alt": "Puppy and kitten playing"
+        },
+        {
+          "category": "dog_walker",
+          "url": "https://images.unsplash.com/photo-1734921696562-173a11459f81?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxoYXBweSUyMGRvZyUyMG93bmVyJTIwcGFya3xlbnwwfHx8fDE3Njc1MjIyNzJ8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Golden retriever walking with owner",
+          "alt": "Dog walking service"
+        }
+      ],
+      "icons": {
+        "library": "lucide-react",
+        "style": "Rounded, stroke-width-2"
+      }
+    },
+    "instructions_to_main_agent": [
+      "1. UPDATE index.css: Add the Google Fonts import at the very top.",
+      "2. UPDATE index.css: Replace the :root variables with the 'css_variables' provided above to establish the Playful Theme.",
+      "3. UPDATE tailwind.config.js: Extend the theme to include the new font families (Fredoka, Nunito, Quicksand).",
+      "4. COMPONENT OVERRIDES: When using Shadcn components, ALWAYS override the default sharp corners with 'rounded-xl' or 'rounded-2xl'.",
+      "5. LAYOUT: Use the 'Tetris Grid' for the Landing Page. Don't just stack sections vertically.",
+      "6. IMAGES: Use the provided Unsplash URLs. Do not use placeholders.",
+      "7. MOTION: Add 'hover:scale-105' or similar micro-interactions to all cards and buttons.",
+      "8. DATA-TESTID: Ensure every interactive element has a data-testid attribute."
+    ],
+    "universal_guidelines": [
+      "Avoid generic 'AI slop' designs.",
+      "Use glass-morphism with 'backdrop-blur-md' and 'bg-white/70' for sticky headers.",
+      "Never use pure black (#000000). Use tinted dark greys.",
+      "Ensure high contrast for accessibility, especially with the orange/teal palette.",
+      "Use 'sonner' for toasts."
+    ]
+  }
+}
