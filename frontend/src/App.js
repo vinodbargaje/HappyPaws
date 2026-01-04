@@ -35,7 +35,7 @@ function AppRoutes() {
   
   return (
     <Routes>
-      <Route path="/" element={user ? <Navigate to={user.role === 'pet_owner' ? '/dashboard/owner' : '/dashboard/caregiver'} /> : <LandingPage />} />
+      <Route path="/" element={user ? <Navigate to={user.role === 'pet_owner' ? '/dashboard/owner' : user.role === 'pet_caregiver' ? '/dashboard/caregiver' : '/admin'} /> : <LandingPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register/pet-owner" element={<RegisterPetOwner />} />
       <Route path="/register/caregiver" element={<RegisterCaregiver />} />
@@ -52,6 +52,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute role="pet_caregiver">
             <CaregiverDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute role="admin">
+            <AdminDashboard />
           </ProtectedRoute>
         }
       />
