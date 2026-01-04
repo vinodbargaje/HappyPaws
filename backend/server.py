@@ -224,11 +224,14 @@ async def register_pet_caregiver(data: PetCaregiverRegister):
         "rating": 0.0,
         "total_reviews": 0
     }
-    await db.users.insert_one(user_doc)
+    # Insert with _id handling
+    doc_to_insert = user_doc.copy()
+    await db.users.insert_one(doc_to_insert)
     
     token = create_access_token({"user_id": user_id, "role": UserRole.PET_CAREGIVER})
-    user_doc.pop("password")
-    return {"access_token": token, "user": user_doc}
+    # Return clean user data without password
+    return_user = {k: v for k, v in user_doc.items() if k != "password"}
+    return {"access_token": token, "user": return_user}
 
 @api_router.post("/auth/login", response_model=TokenResponse)
 async def login(data: UserLogin):
