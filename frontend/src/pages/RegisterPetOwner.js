@@ -271,7 +271,7 @@ export default function RegisterPetOwner() {
                     data-testid={`service-${service.toLowerCase().replace(/[\s/()]/g, '-')}`}
                   >
                     <div className="flex items-center gap-2">
-                      <Checkbox checked={formData.preferred_services.includes(service)} />
+                      <Checkbox checked={formData.preferred_services.includes(service)} readOnly />
                       <span className="font-quicksand text-sm">{service}</span>
                     </div>
                   </div>
